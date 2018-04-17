@@ -7,7 +7,7 @@ The function requires two environment variables to be present:
 
 [the API for which authentication is intended]: https://tools.ietf.org/html/rfc7519#section-4.1.3
 
-The forked authorizer can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not yet support custom authorizers. When support lands, this documentation will be updated.)</sub>
+The forked authorizer can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not ergonomically support lambda authorizers. When support lands, this documentation will be updated.)</sub>
 
 [SAM]: https://github.com/awslabs/serverless-application-model
 
