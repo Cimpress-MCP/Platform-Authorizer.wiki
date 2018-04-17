@@ -5,7 +5,7 @@ This authorizer is somewhat configurable, and the nature of API Gateway means th
 - A 401 `UNAUTHORIZED` Gateway Response is recommended, so that response authorization headers can be set correctly.
   - Don't forget response CORS headers, as well.
 
-None of these requirements are particularly complicated, and can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not yet support custom authorizers. When support lands, this documentation will be updated.)</sub>
+None of these requirements are particularly complicated, and can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not ergonomically support lambda authorizers. When support lands, this documentation will be updated.)</sub>
 
 [SAM]: https://github.com/awslabs/serverless-application-model
 
