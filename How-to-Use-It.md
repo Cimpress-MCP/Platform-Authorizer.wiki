@@ -19,7 +19,7 @@ Here is an excerpt from an example Serverless template:
 …
 custom:
   <<: &authorizer # This can be repetitive if you have many functions, so use the YAML "anchor" feature.
-    arn: arn:aws:lambda:eu-west-1:820870426321:function:Platform-Authorization-public-Authorizer
+    arn: arn:aws:lambda:eu-west-1:123456789012:function:Platform-Authorization-public-Authorizer
     identityValidationExpression: ^Bearer +[-0-9a-zA-Z\._]*$
 
 functions:
@@ -44,9 +44,8 @@ resources:
         ResponseParameters:
           gatewayresponse.header.WWW-Authenticate: >-
             'Bearer realm="https://api.cimpress.io/", authorization_uri="https://cimpress.auth0.com/oauth/token"'
-          gatewayresponse.header.Link: "'<https://cimpress.auth0.com/oauth/token>;rel=authorization_uri'"
           gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
-          gatewayresponse.header.Access-Control-Expose-Headers: "'WWW-Authenticate,Link'"
+          gatewayresponse.header.Access-Control-Expose-Headers: "'WWW-Authenticate'"
         RestApiId:
           Ref: 'ApiGatewayRestApi'
 …
