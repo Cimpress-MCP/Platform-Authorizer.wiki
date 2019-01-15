@@ -13,7 +13,7 @@ None of these requirements are particularly complicated, and can be configured v
 
 [there]: how-to-fork-it
 
-Here are excerpts from an example SAM template. This first one installs the authorizer from the Serverless Application Repository into your application:
+Here are excerpts from an example SAM template. This first one installs the authorizer from the Serverless Application Repository into your application.
 
 ```json
 "Authorizer": {
@@ -22,13 +22,13 @@ Here are excerpts from an example SAM template. This first one installs the auth
     "Location": {
       "ApplicationId": "arn:aws:serverlessrepo:us-east-1:820870426321:applications/p
 latform-authorizer",
-      "SemanticVersion": "1.0.1"
+      "SemanticVersion": "2.0.1"
     }
   }
 }
 ```
 
-Inside the "AWS::Serverless::Api" element of the template (or the global "Api"), the lambda is made an authorizer of the API:
+Almost certainly choose the latest version for "SemanticVersion". Inside the "AWS::Serverless::Api" element of the template (or the global "Api"), the lambda is made an authorizer of the API:
 
 ```json
 "Auth": {
