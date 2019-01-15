@@ -5,7 +5,7 @@ This authorizer is somewhat configurable, and the nature of API Gateway means th
 - A 401 `UNAUTHORIZED` Gateway Response is recommended, so that response authorization headers can be set correctly.
   - Don't forget response CORS headers, as well.
 
-None of these requirements are particularly complicated, and can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not ergonomically support lambda authorizers. When support lands, this documentation will be updated.)</sub>
+None of these requirements are particularly complicated, and can be configured via CloudFormation or SAM templates.
 
 [SAM]: https://github.com/awslabs/serverless-application-model
 
@@ -13,42 +13,37 @@ None of these requirements are particularly complicated, and can be configured v
 
 [there]: how-to-fork-it
 
-Here is an excerpt from an example Serverless template:
+Here are excerpts from an example SAM template. This first one installs the authorizer from the Serverless Application Repository into your application:
 
-```yaml
-…
-custom:
-  <<: &authorizer # This can be repetitive if you have many functions, so use the YAML "anchor" feature.
-    arn: arn:aws:lambda:eu-west-1:123456789012:function:Platform-Authorization-public-Authorizer
-    identityValidationExpression: ^Bearer +[-0-9a-zA-Z\._]*$
-
-functions:
-  routeRequest:
-    handler: handler.routeRequest
-    events:
-      - http:
-          path: routeRequest
-          method: POST
-          authorizer: *authorizer
-
-resources:
-  Resources:
-    AuthFailureGatewayResponse:
-      Type: AWS::ApiGateway::GatewayResponse
-      Properties:
-        StatusCode: '401'
-        ResponseType: UNAUTHORIZED
-        ResponseTemplates:
-          application/json: >
-            {"message":$context.error.messageString}
-        ResponseParameters:
-          gatewayresponse.header.WWW-Authenticate: >-
-            'Bearer realm="https://api.cimpress.io/", authorization_uri="https://cimpress.auth0.com/oauth/token"'
-          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
-          gatewayresponse.header.Access-Control-Expose-Headers: "'WWW-Authenticate'"
-        RestApiId:
-          Ref: 'ApiGatewayRestApi'
-…
+```json
+"Authorizer": {
+  "Type": "AWS::Serverless::Application",
+  "Properties": {
+    "Location": {
+      "ApplicationId": "arn:aws:serverlessrepo:us-east-1:820870426321:applications/p
+latform-authorizer",
+      "SemanticVersion": "1.0.1"
+    }
+  }
+}
 ```
 
-For a service using HTTP integration, the context variable `authorizer.principalId` should be mapped to a custom header so that it can be read by the service. For a service using Lambda Proxy integration, the `authorizer.principalId` is available on the request context to be read directly.
+Inside the "AWS::Serverless::Api" element of the template (or the global "Api"), the lambda is made an authorizer of the API:
+
+```json
+"Auth": {
+  "Authorizers": {
+    "PlatformAuthorizer": {
+      "FunctionArn": { "Fn::GetAtt": [ "Authorizer", "Outputs.AuthorizerArn" ] },
+      "Identity": {
+        "ValidationExpression": "^Bearer +[-0-9a-zA-Z\\._]*$",
+        "ReauthorizeEvery": 300
+      }
+    }
+  }
+}
+```
+
+Now "PlatformAuthorizer" can be used in any event of type "Api".
+
+For a service using Lambda Proxy integration, the `authorizer.principalId` is available on the request context to be read directly.
