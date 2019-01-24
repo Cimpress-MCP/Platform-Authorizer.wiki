@@ -1,9 +1,9 @@
 This authorizer is somewhat configurable, and the nature of API Gateway means that the configuration happens at the use site – that is, in the template defining the service using the authorizer.
 
 - Platform Authorizer must be configured as the 'TOKEN' flavor of authorizer. (This is the default.)
-- The identity validation expression (`identityValidationExpression`) should be `/^Bearer +[-0-9a-zA-Z\._]*$/`. This allows a request with a malformed `Authorization` header to be failed without invoking even the authorizer.
+  - The identity validation expression (`identityValidationExpression`) should be `/^Bearer +[-0-9a-zA-Z\._]*$/`. This allows a request with a malformed `Authorization` header to be failed without invoking even the authorizer.
 - A `401 UNAUTHORIZED` Gateway Response is recommended, so that response authorization headers can be set correctly.
-Don't forget response CORS headers, as well.
+  - Don't forget response CORS headers, as well.
 
 None of these requirements are particularly complicated, and can be configured directly in your Serverless templates.
 
