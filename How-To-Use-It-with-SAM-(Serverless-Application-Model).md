@@ -9,10 +9,6 @@ None of these requirements are particularly complicated, and can be configured v
 
 [SAM]: https://github.com/awslabs/serverless-application-model
 
-(Prefer to fork it? OK, you're covered [there][], too.)
-
-[there]: how-to-fork-it
-
 Here are excerpts from an example SAM template. This first one installs the authorizer from the Serverless Application Repository into your application.
 
 ```json
