@@ -7,8 +7,7 @@ The function requires two environment variables to be present:
 
 [the API for which authentication is intended]: https://tools.ietf.org/html/rfc7519#section-4.1.3
 
-The forked authorizer can be configured via CloudFormation or Serverless templates. <sub>([SAM][] does not ergonomically support lambda authorizers. When support lands, this documentation will be updated.)</sub>
-
+The forked authorizer can be configured via SAM or Serverless templates.
 [SAM]: https://github.com/awslabs/serverless-application-model
 
 An example Serverless template is very similar to the template for accessing the authorizer via ARN:
@@ -48,9 +47,8 @@ resources:
         ResponseParameters:
           gatewayresponse.header.WWW-Authenticate: >-
             'Bearer realm="https://api.cimpress.io/", authorization_uri="https://cimpress.auth0.com/oauth/token"'
-          gatewayresponse.header.Link: "'<https://cimpress.auth0.com/oauth/token>;rel=authorization_uri'"
           gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
-          gatewayresponse.header.Access-Control-Expose-Headers: "'WWW-Authenticate,Link'"
+          gatewayresponse.header.Access-Control-Expose-Headers: "'WWW-Authenticate'"
         RestApiId:
           Ref: 'ApiGatewayRestApi'
 …
