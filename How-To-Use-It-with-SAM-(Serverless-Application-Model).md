@@ -18,7 +18,7 @@ Here are excerpts from an example SAM template. This first one installs the auth
     "Location": {
       "ApplicationId": "arn:aws:serverlessrepo:us-east-1:820870426321:applications/p
 latform-authorizer",
-      "SemanticVersion": "2.0.1"
+      "SemanticVersion": "3.0.0"
     }
   }
 }
