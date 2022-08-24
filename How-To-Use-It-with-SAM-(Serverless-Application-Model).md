@@ -16,8 +16,7 @@ Here are excerpts from an example SAM template. This first one installs the auth
   "Type": "AWS::Serverless::Application",
   "Properties": {
     "Location": {
-      "ApplicationId": "arn:aws:serverlessrepo:us-east-1:820870426321:applications/p
-latform-authorizer",
+      "ApplicationId": "arn:aws:serverlessrepo:us-east-1:820870426321:applications/platform-authorizer",
       "SemanticVersion": "3.0.0"
     }
   }
